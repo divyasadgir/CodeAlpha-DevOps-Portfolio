@@ -1,0 +1,14 @@
+# Official lightweight Nginx image
+FROM nginx:alpine
+
+# Copy website files
+COPY index.html /usr/share/nginx/html/index.html
+COPY style.css /usr/share/nginx/html/style.css
+COPY script.js /usr/share/nginx/html/script.js
+
+# Expose HTTP port
+EXPOSE 80
+
+# Container health check
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD wget -q -O /dev/null http://127.0.0.1/ || exit 1

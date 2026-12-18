@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Web Server Using Docker — a CodeAlpha DevOps Internship project demonstrating Nginx served from a Docker container with port mapping."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2545'/%3E%3Cpath d='M6 20 L11 10 L16 20 L21 10 L26 20' stroke='%2314b8a6' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>Web Server Using Docker | CodeAlpha DevOps Internship</title>
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+  </head>
+  <body>
+    <a class="skip-link" href="#home">Skip to main content</a>
+
+    <header class="site-header" id="top">
+      <nav class="navbar" aria-label="Main navigation">
+        <a class="brand" href="#home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+              <rect width="32" height="32" rx="7" fill="#0b2545" />
+              <path
+                d="M6 20 L11 10 L16 20 L21 10 L26 20"
+                stroke="#14b8a6"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-name">Docker<span class="brand-accent">Web</span></span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="sr-only">Toggle navigation menu</span>
+        </button>
+
+        <ul class="nav-menu" id="nav-menu">
+          <li><a class="nav-link" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#features">Features</a></li>
+          <li><a class="nav-link" href="#how-it-works">How It Works</a></li>
+          <li><a class="nav-link nav-cta" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero" id="home">
+        <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+        <div class="hero-grid-pattern" aria-hidden="true"></div>
+
+        <div class="container hero-inner">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="hero-eyebrow reveal-load delay-1">CodeAlpha DevOps Internship</p>
+              <h1 class="hero-title reveal-load delay-2">
+                Web Server
+                <span class="hero-title-accent">Using Docker</span>
+              </h1>
+              <p class="hero-text reveal-load delay-3">
+                This project packages an Nginx web server inside a Docker
+                container. Containerization bundles the application and its web
+                server into a single lightweight image, so the site runs
+                identically on any machine — no manual setup, no "it works on my
+                machine".
+              </p>
+              <div class="hero-actions reveal-load delay-4">
+                <a class="btn btn-primary" href="#how-it-works">How It Works</a>
+                <a class="btn btn-ghost" href="#about">About the Project</a>
+              </div>
+            </div>
+
+            <div class="hero-visual reveal-load delay-3" aria-hidden="true">
+              <div class="hero-art-ring"></div>
+              <svg class="hero-art" viewBox="0 0 440 360" fill="none">
+                <defs>
+                  <linearGradient id="boxGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#134e63" />
+                    <stop offset="1" stop-color="#0b2545" />
+                  </linearGradient>
+                  <linearGradient id="boxGlow" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#2dd4bf" />
+                    <stop offset="1" stop-color="#0d9488" />
+                  </linearGradient>
+                </defs>
+
+                <!-- ground glow -->
+                <ellipse cx="220" cy="318" rx="150" ry="22" fill="url(#boxGlow)" opacity="0.18" />
+
+                <!-- docker-style container stack -->
+                <g class="art-stack">
+                  <!-- top row -->
+                  <g class="art-float art-float-slow">
+                    <rect x="188" y="96" width="60" height="46" rx="8" fill="url(#boxGrad)" stroke="#2dd4bf" stroke-width="2" />
+                    <path d="M206 96v46M230 96v46" stroke="#2dd4bf" stroke-width="1.4" opacity="0.6" />
+                  </g>
+                  <!-- middle row -->
+                  <g class="art-float art-float-med">
+                    <rect x="120" y="152" width="60" height="46" rx="8" fill="url(#boxGrad)" stroke="#2dd4bf" stroke-width="2" />
+                    <path d="M138 152v46M162 152v46" stroke="#2dd4bf" stroke-width="1.4" opacity="0.6" />
+                    <rect x="190" y="152" width="60" height="46" rx="8" fill="url(#boxGrad)" stroke="#5eead4" stroke-width="2" />
+                    <path d="M208 152v46M232 152v46" stroke="#5eead4" stroke-width="1.4" opacity="0.6" />
+                    <rect x="260" y="152" width="60" height="46" rx="8" fill="url(#boxGrad)" stroke="#2dd4bf" stroke-width="2" />
+                    <path d="M278 152v46M302 152v46" stroke="#2dd4bf" stroke-width="1.4" opacity="0.6" />
+                  </g>
+                  <!-- bottom row -->
+                  <g class="art-float art-float-fast">
+                    <rect x="120" y="208" width="60" height="46" rx="8" fill="url(#boxGrad)" stroke="#2dd4bf" stroke-width="2" />
+                    <path d="M138 208v46M162 208v46" stroke="#2dd4bf" stroke-width="1.4" opacity="0.6" />
+                    <rect x="190" y="208" width="60" height="46" rx="8" fill="url(#boxGrad)" stroke="#5eead4" stroke-width="2" />
+                    <path d="M208 208v46M232 208v46" stroke="#5eead4" stroke-width="1.4" opacity="0.6" />
+                    <rect x="260" y="208" width="60" height="46" rx="8" fill="url(#boxGrad)" stroke="#2dd4bf" stroke-width="2" />
+                    <path d="M278 208v46M302 208v46" stroke="#2dd4bf" stroke-width="1.4" opacity="0.6" />
+                    <rect x="330" y="208" width="60" height="46" rx="8" fill="url(#boxGrad)" stroke="#2dd4bf" stroke-width="2" />
+                    <path d="M348 208v46M372 208v46" stroke="#2dd4bf" stroke-width="1.4" opacity="0.6" />
+                    <rect x="50" y="208" width="60" height="46" rx="8" fill="url(#boxGrad)" stroke="#5eead4" stroke-width="2" />
+                    <path d="M68 208v46M92 208v46" stroke="#5eead4" stroke-width="1.4" opacity="0.6" />
+                  </g>
+                </g>
+
+                <!-- whale hull -->
+                <path
+                  d="M36 268 C36 252 52 246 74 246 L386 246 C410 246 424 258 420 272 C414 294 380 306 330 306 L110 306 C64 306 36 292 36 268 Z"
+                  fill="#0e2c50"
+                  stroke="#2dd4bf"
+                  stroke-width="2"
+                />
+                <circle cx="398" cy="266" r="3.4" fill="#5eead4" />
+
+                <!-- orbiting packets -->
+                <g class="art-orbit">
+                  <circle cx="220" cy="176" r="176" stroke="#14b8a6" stroke-width="1" stroke-dasharray="3 9" opacity="0.5" fill="none" />
+                  <circle class="art-packet art-packet-1" cx="220" cy="0" r="5" fill="#2dd4bf" />
+                  <circle class="art-packet art-packet-2" cx="396" cy="176" r="4" fill="#5eead4" />
+                </g>
+
+                <!-- floating badge -->
+                <g class="art-float art-float-badge">
+                  <rect x="18" y="64" width="112" height="40" rx="10" fill="#0b2545" stroke="rgba(45,212,191,0.5)" />
+                  <text x="74" y="89" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#5eead4">:8080&#8594;80</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="hero-flow reveal-load delay-5" aria-label="Request flow overview">
+            <div class="flow-chip">
+              <span class="flow-step">User Browser</span>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">&#8594;</span>
+            <div class="flow-chip">
+              <span class="flow-step">Localhost :8080</span>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">&#8594;</span>
+            <div class="flow-chip">
+              <span class="flow-step">Docker Container</span>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">&#8594;</span>
+            <div class="flow-chip">
+              <span class="flow-step">Nginx</span>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">&#8594;</span>
+            <div class="flow-chip flow-chip-final">
+              <span class="flow-step">Website</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-wave" aria-hidden="true">
+          <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+            <path
+              d="M0,64 C240,10 480,10 720,44 C960,78 1200,78 1440,24 L1440,90 L0,90 Z"
+              fill="#f5f8fb"
+            />
+          </svg>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="section section-alt" id="about">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-eyebrow">About the Project</p>
+            <h2>Why this project exists</h2>
+          </div>
+          <div class="about-grid">
+            <div class="about-card reveal">
+              <h3>Learn containerization hands-on</h3>
+              <p>
+                The purpose of this project is to practice the core DevOps skill
+                of containerization: taking a static website and running it
+                inside a Docker container instead of installing a web server
+                directly on the operating system.
+              </p>
+            </div>
+            <div class="about-card reveal delay-1">
+              <h3>Serve a site with Nginx</h3>
+              <p>
+                Nginx is a fast, lightweight web server. Here it serves plain
+                HTML and CSS files from the official
+                <code>nginx:alpine</code> image, which keeps the container small
+                and simple to deploy anywhere Docker is available.
+              </p>
+            </div>
+            <div class="about-card reveal delay-2">
+              <h3>Make deployment repeatable</h3>
+              <p>
+                Because everything ships in one image, anyone can run the same
+                web server with a single command. The site is copied into the
+                container's default HTML directory and served on a mapped port —
+                no extra configuration required.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-eyebrow">Features</p>
+            <h2>What this project demonstrates</h2>
+          </div>
+          <div class="features-grid">
+            <article class="feature-card reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                  <path d="M3.27 6.96 12 12.01l8.73-5.05" />
+                  <path d="M12 22.08V12" />
+                </svg>
+              </div>
+              <h3>Docker Containerization</h3>
+              <p>
+                The entire web server is packaged as a Docker image, isolating
+                it from the host system and keeping the environment consistent.
+              </p>
+            </article>
+
+            <article class="feature-card reveal delay-1">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18" />
+                  <path d="M12 3a13.5 13.5 0 0 1 0 18a13.5 13.5 0 0 1 0-18z" />
+                </svg>
+              </div>
+              <h3>Nginx Web Server</h3>
+              <p>
+                Nginx serves the website files with high performance and a very
+                small memory footprint, using the official
+                <code>nginx:alpine</code> base image.
+              </p>
+            </article>
+
+            <article class="feature-card reveal delay-2">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" />
+                </svg>
+              </div>
+              <h3>Lightweight Deployment</h3>
+              <p>
+                The Alpine-based image is only a few megabytes, so the container
+                starts in seconds and uses minimal resources on the host.
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 7h16" />
+                  <path d="M4 12h16" />
+                  <path d="M4 17h16" />
+                  <circle cx="9" cy="7" r="1.6" fill="currentColor" stroke="none" />
+                  <circle cx="15" cy="12" r="1.6" fill="currentColor" stroke="none" />
+                  <circle cx="7" cy="17" r="1.6" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+              <h3>Port Mapping</h3>
+              <p>
+                The container's internal port 80 is mapped to port 8080 on the
+                host, so the site is reachable at
+                <code>localhost:8080</code> in any browser.
+              </p>
+            </article>
+
+            <article class="feature-card reveal delay-1">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="7" rx="1.5" />
+                  <rect x="2" y="13" width="20" height="7" rx="1.5" />
+                  <path d="M6 7.5h.01M6 16.5h.01" />
+                </svg>
+              </div>
+              <h3>Container Management</h3>
+              <p>
+                The running server is managed with standard Docker commands —
+                start, stop, restart and view logs — without touching the host
+                system.
+              </p>
+            </article>
+
+            <article class="feature-card reveal delay-2">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <path d="M8 21h8" />
+                  <path d="M12 17v4" />
+                  <path d="m7 8 2 2-2 2" />
+                  <path d="M13 12h4" />
+                </svg>
+              </div>
+              <h3>Responsive Design</h3>
+              <p>
+                The website adapts cleanly to desktop, tablet and mobile screens
+                using flexible layouts and modern CSS.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="section section-alt" id="how-it-works">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-eyebrow">How It Works</p>
+            <h2>From browser to website</h2>
+            <p class="section-sub">
+              When someone opens the site, the request passes through a short,
+              predictable chain. Each step is separate, which is exactly what
+              makes containerized deployment easy to reason about.
+            </p>
+          </div>
+
+          <ol class="steps">
+            <li class="step reveal">
+              <span class="step-num" aria-hidden="true">1</span>
+              <div class="step-body">
+                <h3>User Browser</h3>
+                <p>
+                  A visitor types <code>localhost:8080</code> into the browser.
+                  The browser sends a normal HTTP request to that address.
+                </p>
+              </div>
+            </li>
+            <li class="step reveal">
+              <span class="step-num" aria-hidden="true">2</span>
+              <div class="step-body">
+                <h3>Localhost Port 8080</h3>
+                <p>
+                  Docker listens on port 8080 of the host machine. Because of
+                  port mapping, traffic arriving here is forwarded into the
+                  container.
+                </p>
+              </div>
+            </li>
+            <li class="step reveal">
+              <span class="step-num" aria-hidden="true">3</span>
+              <div class="step-body">
+                <h3>Docker Container</h3>
+                <p>
+                  The container receives the request. Everything inside it —
+                  Nginx, configuration and website files — travels together as
+                  one image.
+                </p>
+              </div>
+            </li>
+            <li class="step reveal">
+              <span class="step-num" aria-hidden="true">4</span>
+              <div class="step-body">
+                <h3>Nginx</h3>
+                <p>
+                  Nginx, running inside the container, looks up the requested
+                  file and prepares the response.
+                </p>
+              </div>
+            </li>
+            <li class="step reveal">
+              <span class="step-num" aria-hidden="true">5</span>
+              <div class="step-body">
+                <h3>Website</h3>
+                <p>
+                  The browser renders this page. The same steps repeat for every
+                  visitor, on any machine that has Docker installed.
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="flow-card reveal">
+            <h3 class="flow-card-title">Architecture flow</h3>
+            <div
+              class="arch-diagram"
+              role="img"
+              aria-label="User Browser connects to Localhost Port 8080, which forwards to the Docker Container, where Nginx serves the Website"
+            >
+              <div class="arch-node">
+                <span class="arch-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="13" rx="2" />
+                    <path d="M8 21h8M12 17v4" />
+                  </svg>
+                </span>
+                <span class="arch-label">User Browser</span>
+              </div>
+
+              <div class="arch-link" aria-hidden="true"><span class="arch-packet"></span></div>
+
+              <div class="arch-node">
+                <span class="arch-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                    <circle cx="9" cy="7" r="1.4" fill="currentColor" stroke="none" />
+                    <circle cx="15" cy="12" r="1.4" fill="currentColor" stroke="none" />
+                    <circle cx="7" cy="17" r="1.4" fill="currentColor" stroke="none" />
+                  </svg>
+                </span>
+                <span class="arch-label">Localhost :8080</span>
+              </div>
+
+              <div class="arch-link" aria-hidden="true"><span class="arch-packet arch-packet-2"></span></div>
+
+              <div class="arch-node arch-node-box">
+                <span class="arch-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                    <path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12" />
+                  </svg>
+                </span>
+                <span class="arch-label">Docker Container</span>
+              </div>
+
+              <div class="arch-link" aria-hidden="true"><span class="arch-packet"></span></div>
+
+              <div class="arch-node">
+                <span class="arch-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18a13.5 13.5 0 0 1 0-18z" />
+                  </svg>
+                </span>
+                <span class="arch-label">Nginx</span>
+              </div>
+
+              <div class="arch-link" aria-hidden="true"><span class="arch-packet arch-packet-2"></span></div>
+
+              <div class="arch-node arch-node-final">
+                <span class="arch-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" />
+                  </svg>
+                </span>
+                <span class="arch-label">Website</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-eyebrow">Contact</p>
+            <h2>Run it yourself</h2>
+            <p class="section-sub">
+              This site is fully static, so the fastest way to see it working is
+              to serve the project folder with the official Nginx Alpine image.
+              The commands below are all it takes — click the copy button on any
+              of them.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-card reveal">
+              <h3>Copy the site into Nginx</h3>
+              <p>
+                Place the project files into Nginx's default HTML directory
+                inside a running container. The commands below mount the current
+                folder straight into a fresh <code>nginx:alpine</code>
+                container, so the site is served directly by Nginx.
+              </p>
+              <p class="contact-note">
+                In practice, the project folder is mounted at
+                <code>/usr/share/nginx/html/</code> — the exact location Nginx
+                reads static files from.
+              </p>
+            </div>
+            <div class="contact-card reveal delay-1">
+              <h3>Open it in the browser</h3>
+              <p>
+                Once the container is running with port 8080 on the host mapped
+                to port 80 inside the container, the site is available at
+                <code>localhost:8080</code>.
+              </p>
+              <p class="contact-note">
+                The navigation links at the top — Home, About, Features and
+                Contact — all point to sections on this page, so everything can
+                be verified without leaving the site.
+              </p>
+            </div>
+          </div>
+
+          <div class="terminal reveal" role="group" aria-label="Docker commands">
+            <div class="terminal-bar">
+              <span class="terminal-dot terminal-dot-red" aria-hidden="true"></span>
+              <span class="terminal-dot terminal-dot-yellow" aria-hidden="true"></span>
+              <span class="terminal-dot terminal-dot-green" aria-hidden="true"></span>
+              <span class="terminal-title">bash — deploy with docker</span>
+            </div>
+            <div class="terminal-body">
+              <div class="terminal-row">
+                <span class="terminal-line">
+                  <span class="tok-prompt">$</span>
+                  <span class="tok-cmd">docker</span>
+                  <span class="tok-arg">pull</span>
+                  <span class="tok-flag">nginx:alpine</span>
+                </span>
+                <button class="copy-btn" type="button" data-command="docker pull nginx:alpine" aria-label="Copy command: docker pull nginx:alpine">
+                  <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="12" height="12" rx="2" />
+                    <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+                  </svg>
+                  <svg class="copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m5 13 4 4L19 7" />
+                  </svg>
+                  <span class="sr-only">Copy</span>
+                </button>
+              </div>
+
+              <div class="terminal-row">
+                <span class="terminal-line">
+                  <span class="tok-prompt">$</span>
+                  <span class="tok-cmd">docker</span>
+                  <span class="tok-arg">run</span>
+                  <span class="tok-flag">--name</span>
+                  <span class="tok-arg">dockerweb</span>
+                  <span class="tok-flag">-p</span>
+                  <span class="tok-arg">8080:80</span>
+                  <span class="tok-flag">-v</span>
+                  <span class="tok-str">"$PWD":/usr/share/nginx/html:ro</span>
+                  <span class="tok-flag">-d</span>
+                  <span class="tok-flag">nginx:alpine</span>
+                </span>
+                <button class="copy-btn" type="button" data-command='docker run --name dockerweb -p 8080:80 -v "$PWD":/usr/share/nginx/html:ro -d nginx:alpine' aria-label="Copy command: docker run with port mapping and volume mount">
+                  <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="12" height="12" rx="2" />
+                    <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+                  </svg>
+                  <svg class="copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m5 13 4 4L19 7" />
+                  </svg>
+                  <span class="sr-only">Copy</span>
+                </button>
+              </div>
+
+              <div class="terminal-row">
+                <span class="terminal-line">
+                  <span class="tok-prompt">$</span>
+                  <span class="tok-cmd">docker</span>
+                  <span class="tok-arg">ps</span>
+                </span>
+                <button class="copy-btn" type="button" data-command="docker ps" aria-label="Copy command: docker ps">
+                  <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="12" height="12" rx="2" />
+                    <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+                  </svg>
+                  <svg class="copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m5 13 4 4L19 7" />
+                  </svg>
+                  <span class="sr-only">Copy</span>
+                </button>
+              </div>
+
+              <div class="terminal-row">
+                <span class="terminal-line">
+                  <span class="tok-prompt">$</span>
+                  <span class="tok-cmd">docker</span>
+                  <span class="tok-arg">logs</span>
+                  <span class="tok-arg">dockerweb</span>
+                </span>
+                <button class="copy-btn" type="button" data-command="docker logs dockerweb" aria-label="Copy command: docker logs dockerweb">
+                  <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="12" height="12" rx="2" />
+                    <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+                  </svg>
+                  <svg class="copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m5 13 4 4L19 7" />
+                  </svg>
+                  <span class="sr-only">Copy</span>
+                </button>
+              </div>
+
+              <div class="terminal-row">
+                <span class="terminal-line">
+                  <span class="tok-prompt">$</span>
+                  <span class="tok-cmd">docker</span>
+                  <span class="tok-arg">stop</span>
+                  <span class="tok-arg">dockerweb</span>
+                  <span class="tok-comment"># stop the server</span>
+                </span>
+                <button class="copy-btn" type="button" data-command="docker stop dockerweb" aria-label="Copy command: docker stop dockerweb">
+                  <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="12" height="12" rx="2" />
+                    <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+                  </svg>
+                  <svg class="copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m5 13 4 4L19 7" />
+                  </svg>
+                  <span class="sr-only">Copy</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-name">Docker<span class="brand-accent">Web</span></span>
+          <p>A demonstration of containerized web serving with Docker and Nginx.</p>
+          <span class="footer-badge">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" />
+            </svg>
+            nginx:alpine ready
+          </span>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="footer-bar">
+        <p>Developed for CodeAlpha DevOps Internship</p>
+      </div>
+    </footer>
+
+    <div class="toast" id="copy-toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
